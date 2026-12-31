@@ -12,14 +12,13 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="SaveTextArbitraryExtension",
-            search_aliases=["save text", "write text", "export text"],
             display_name="Save Text (Arbitrary Extension)",
-            category="text",
-            description="Save text content to a file in the output directory.",
+            category="ComfyUI-Utils-Nodes",
+            description="Save text content to a file in the output directory with arbitrary extension.",
             inputs=[
                 io.String.Input("text", force_input=True),
                 io.String.Input("filename_prefix", default="ComfyUI"),
-                io.String.Input("format", default="txt"),
+                io.String.Input("format", default=".txt"),
             ],
             outputs=[io.String.Output(display_name="text")],
             is_output_node=True,
@@ -36,7 +35,7 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
             )
         )
 
-        file = f"{filename}_{counter:05}.{format}"
+        file = f"{filename}_{counter:05}{format}"
         filepath = os.path.join(full_output_folder, file)
 
         with open(filepath, "w", encoding="utf-8") as f:
