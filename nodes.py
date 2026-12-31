@@ -1,5 +1,4 @@
 import os
-import json
 from typing_extensions import override
 from comfy_api.latest import io, ui
 import folder_paths
@@ -39,6 +38,9 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
 
         file = f"{filename}_{counter:05}.{format}"
         filepath = os.path.join(full_output_folder, file)
+
+        with open(filepath, "w", encoding="utf-8") as f:
+            f.write(text)
 
         return io.NodeOutput(
             text,
