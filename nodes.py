@@ -49,11 +49,12 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
         )
 
 
-class ComfyUI_Utils_Nodes(ComfyExtension):
+class MyExtension(ComfyExtension):
+
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [SaveTextNodeArbitraryExtension]
+        return [SaveTextNode]
 
 
-async def comfy_entrypoint() -> ComfyUI_Utils_Nodes:
-    return ComfyUI_Utils_Nodes()
+async def comfy_entrypoint() -> MyExtension:
+    return MyExtension()
