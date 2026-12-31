@@ -5,18 +5,16 @@ from comfy_api.latest import io, ui
 import folder_paths
 
 
-# fork of https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_text.py
-class SaveTextNode_arbitrary_extension(io.ComfyNode):
+# Modified from https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_text.py
+class SaveTextNodeArbitraryExtension(io.ComfyNode):
     """Save text content to arbitrary extension"""
-
-    CATEGORY = "ComfyUI-Utils-Nodes"
 
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="SaveText",
+            node_id="SaveTextArbitraryExtension",
             search_aliases=["save text", "write text", "export text"],
-            display_name="Save Text",
+            display_name="Save Text (Arbitrary Extension)",
             category="text",
             description="Save text content to a file in the output directory.",
             inputs=[
@@ -51,9 +49,11 @@ class SaveTextNode_arbitrary_extension(io.ComfyNode):
         )
 
 
-NODE_CLASS_MAPPINGS = {
-    "SaveTextNode_arbitrary_extension": SaveTextNode_arbitrary_extension
-}
-NODE_DISPLAY_NAME_MAPPINGS = {
-    "SaveTextNode_arbitrary_extension": "Save Text (Arbitrary Extension)"
-}
+class ComfyUI_Utils_Nodes(ComfyExtension):
+    @override
+    async def get_node_list(self) -> list[type[io.ComfyNode]]:
+        return [SaveTextNodeArbitraryExtension]
+
+
+async def comfy_entrypoint() -> ComfyUI_Utils_Nodes:
+    return ComfyUI_Utils_Nodes()
