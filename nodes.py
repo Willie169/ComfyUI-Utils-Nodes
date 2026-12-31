@@ -53,7 +53,7 @@ class MyExtension(ComfyExtension):
 
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [SaveTextNode]
+        return [SaveTextNodeArbitraryExtension]
 
 
 async def comfy_entrypoint() -> MyExtension:
