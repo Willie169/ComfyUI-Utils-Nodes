@@ -11,7 +11,7 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="SaveTextArbitraryExtension",
+            node_id="SaveTextArbitraryExtension_willie169",
             display_name="Save Text (Arbitrary Extension)",
             category="ComfyUI-Utils-Nodes",
             description="Save text content to a file in the output directory with arbitrary extension.",
@@ -55,7 +55,7 @@ class LoadTextNode(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="LoadText",
+            node_id="LoadText_willie169",
             display_name="Load Text",
             category="ComfyUI-Utils-Nodes",
             inputs=[
@@ -77,7 +77,7 @@ class LoadTextNode(io.ComfyNode):
 class MyExtension(ComfyExtension):
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [SaveTextNodeArbitraryExtensioni, LoadTextNode]
+        return [SaveTextNodeArbitraryExtension, LoadTextNode]
 
 
 async def comfy_entrypoint() -> MyExtension:
