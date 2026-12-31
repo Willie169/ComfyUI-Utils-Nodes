@@ -1,6 +1,6 @@
 import os
 from typing_extensions import override
-from comfy_api.latest import io, ui
+from comfy_api.latest import io, ComfyExtension, ui
 import folder_paths
 
 
@@ -51,7 +51,6 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
 
 
 class MyExtension(ComfyExtension):
-
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
         return [SaveTextNodeArbitraryExtension]
