@@ -50,10 +50,34 @@ class SaveTextNodeArbitraryExtension(io.ComfyNode):
         )
 
 
+class LoadTextNode(io.ComfyNode):
+
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="LoadText",
+            display_name="Load Text",
+            category="ComfyUI-Utils-Nodes",
+            inputs=[
+                io.String.Input("filepath", default=""),
+            ],
+            outputs=[
+                io.String.Output(display_name="text"),
+            ],
+        )
+
+    @classmethod
+    def execute(cls, filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        return io.NodeOutput(text)
+
+
 class MyExtension(ComfyExtension):
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [SaveTextNodeArbitraryExtension]
+        return [SaveTextNodeArbitraryExtensioni, LoadTextNode]
 
 
 async def comfy_entrypoint() -> MyExtension:
