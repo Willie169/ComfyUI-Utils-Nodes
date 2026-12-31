@@ -1,12 +1,12 @@
 import os
 import json
 from typing_extensions import override
-from comfy_api.latest import io, ComfyExtension, ui
+from comfy_api.latest import io, ui
 import folder_paths
 
 
 # fork of https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_text.py
-class SaveTextNode(io.ComfyNode):
+class SaveTextNode_arbitrary_extension(io.ComfyNode):
     """Save text content to arbitrary extension"""
 
     @classmethod
@@ -49,5 +49,5 @@ class SaveTextNode(io.ComfyNode):
         )
 
 
-NODE_CLASS_MAPPINGS = {"SaveTextNode": SaveTextNode}
-NODE_DISPLAY_NAME_MAPPINGS = {"SaveTextNode": "Save Text"}
+NODE_CLASS_MAPPINGS = {"SaveTextNode_arbitrary_extension": SaveTextNode_arbitrary_extension}
+NODE_DISPLAY_NAME_MAPPINGS = {"SaveTextNode_arbitrary_extension": "Save Text (Arbitrary Extension)"}
