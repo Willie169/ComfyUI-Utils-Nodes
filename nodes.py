@@ -9,6 +9,8 @@ import folder_paths
 class SaveTextNode_arbitrary_extension(io.ComfyNode):
     """Save text content to arbitrary extension"""
 
+    CATEGORY = "ComfyUI-Utils-Nodes"
+
     @classmethod
     def define_schema(cls):
         return io.Schema(
@@ -49,5 +51,9 @@ class SaveTextNode_arbitrary_extension(io.ComfyNode):
         )
 
 
-NODE_CLASS_MAPPINGS = {"SaveTextNode_arbitrary_extension": SaveTextNode_arbitrary_extension}
-NODE_DISPLAY_NAME_MAPPINGS = {"SaveTextNode_arbitrary_extension": "Save Text (Arbitrary Extension)"}
+NODE_CLASS_MAPPINGS = {
+    "SaveTextNode_arbitrary_extension": SaveTextNode_arbitrary_extension
+}
+NODE_DISPLAY_NAME_MAPPINGS = {
+    "SaveTextNode_arbitrary_extension": "Save Text (Arbitrary Extension)"
+}
